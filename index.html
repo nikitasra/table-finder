@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Βρες το τραπέζι σου</title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f5f5f5;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 95%;
+      padding: 16px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    .card {
+      background: white;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 14px;
+      width: 95%;
+      font-size: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .name {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .table {
+      font-size: 22px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .no-result {
+      margin-top: 20px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Βρες το τραπέζι σου</h1>
+
+  <input id="search" placeholder="Γράψε όνομα ή επίθετο...">
+
+  <div id="results"></div>
+
+  <script>
+    const data = [
+      { name: "Γιώργος Παπαδόπουλος", table: "12" },
+      { name: "Μαρία Παπαδοπούλου", table: "5" },
+      { name: "Νίκος Δημητρίου", table: "8" },
+      { name: "Ελένη Ιωάννου", table: "3" }
+    ];
+
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    const input = document.getElementById("search");
+    const resultsDiv = document.getElementById("results");
+
+    input.addEventListener("input", function() {
+      const value = normalize(this.value);
+
+      if (!value) {
+        resultsDiv.innerHTML = "";
+        return;
+      }
+
+      const matches = data.filter(person =>
+        normalize(person.name).includes(value)
+      );
+
+      if (matches.length === 0) {
+        resultsDiv.innerHTML = `<div class="no-result">❌ Δεν βρέθηκε αποτέλεσμα</div>`;
+        return;
+      }
+
+      resultsDiv.innerHTML = matches.map(p => `
+        <div class="card">
+          <div class="name">${p.name}</div>
+          <div class="table">Τραπέζι ${p.table}</div>
+        </div>
+      `).join("");
+    });
+  </script>
+
+</body>
+</html>
